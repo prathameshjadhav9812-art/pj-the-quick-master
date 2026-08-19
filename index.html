@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TestMaster - Online Test System</title>
+
+<meta name="theme-color" content="#5b55e8">
+<meta name="description" content="TestMaster Online Test and Quiz System">
+
+<link rel="manifest" href="./manifest.json">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#172033;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+}
+
+.login-card{
+    width:100%;
+    max-width:430px;
+    background:white;
+    padding:35px;
+    border-radius:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+
+.login-logo{
+    text-align:center;
+    font-size:35px;
+    margin-bottom:8px;
+}
+
+.login-title{
+    text-align:center;
+    font-size:27px;
+    margin-bottom:5px;
+}
+
+.login-subtitle{
+    text-align:center;
+    color:#6b7280;
+    margin-bottom:25px;
+}
+
+.login-card label{
+    display:block;
+    font-weight:bold;
+    margin-top:12px;
+}
+
+.login-card input{
+    width:100%;
+    padding:13px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    margin-top:7px;
+    outline:none;
+}
+
+.login-button{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    border:0;
+    border-radius:10px;
+    background:#5b55e8;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.login-button:hover{
+    background:#4338ca;
+}
+
+.login-error{
+    margin-top:15px;
+    padding:10px;
+    border-radius:8px;
+    background:#fee2e2;
+    color:#b91c1c;
+    display:none;
+}
+
+#app{
+    display:none;
+}
+
+header{
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    color:white;
+    min-height:68px;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:bold;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.user-info{
+    background:rgba(255,255,255,.15);
+    padding:8px 12px;
+    border-radius:10px;
+}
+
+.logout,
+.install-btn{
+    background:white;
+    color:#4f46e5;
+    border:0;
+    padding:9px 14px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.install-btn{
+    display:none;
+}
+
+.layout{
+    display:flex;
+    min-height:calc(100vh - 68px);
+}
+
+.sidebar{
+    width:240px;
+    background:white;
+    padding:20px 14px;
+    box-shadow:2px 0 10px rgba(0,0,0,.07);
+}
+
+.sidebar button{
+    width:100%;
+    border:0;
+    background:none;
+    padding:13px;
+    margin-bottom:5px;
+    text-align:left;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.sidebar button:hover,
+.sidebar button.active{
+    background:#5b55e8;
+    color:white;
+}
+
+main{
+    flex:1;
+    padding:25px;
+    max-width:1250px;
+    margin:auto;
+    width:100%;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.hero{
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:white;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:31px;
+    margin-bottom:8px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.number{
+    color:#5b55e8;
+    font-size:30px;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:9px;
+    margin:7px 0 14px;
+    outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#5b55e8;
+    box-shadow:0 0 0 3px rgba(91,85,232,.1);
+}
+
+.primary{
+    background:#5b55e8;
+    color:white;
+    border:0;
+    padding:12px 18px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+.primary:hover{
+    background:#4338ca;
+}
+
+.secondary{
+    background:#e5e7eb;
+    color:#111827;
+    border:0;
+    padding:12px 18px;
+    border-radius:9px;
+}
+
+.danger{
+    background:#ef4444;
+    color:white;
+    border:0;
+    padding:8px 12px;
+    border-radius:8px;
+}
+
+.question-card{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:15px;
+    border:1px solid #e5e7eb;
+}
+
+.option{
+    padding:12px;
+    border:1px solid #d1d5db;
+    margin:8px 0;
+    border-radius:9px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.option:hover{
+    background:#eef2ff;
+}
+
+.option.selected{
+    background:#e0e7ff;
+    border-color:#4f46e5;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    background:#e0e7ff;
+    color:#4338ca;
+    font-size:12px;
+}
+
+.timer{
+    position:sticky;
+    top:10px;
+    display:inline-block;
+    background:#111827;
+    color:white;
+    padding:12px 18px;
+    border-radius:10px;
+    font-weight:bold;
+    margin-bottom:15px;
+    z-index:5;
+}
+
+.timer.warning-timer{
+    background:#dc2626;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#f3f4f6;
+}
+
+.progress-bg{
+    width:100%;
+    height:18px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0;
+    background:#6366f1;
+    transition:.5s;
+}
+
+.empty{
+    text-align:center;
+    padding:30px;
+    color:#6b7280;
+}
+
+.install-card{
+    background:linear-gradient(135deg,#eef2ff,#f5f3ff);
+    border:1px solid #c7d2fe;
+}
+
+.install-card h2{
+    margin-bottom:8px;
+}
+
+.install-card p{
+    color:#4b5563;
+    margin-bottom:15px;
+}
+
+@media(max-width:750px){
+
+    .layout{
+        display:block;
+    }
+
+    .sidebar{
+        width:100%;
+        display:flex;
+        overflow-x:auto;
+        padding:8px;
+    }
+
+    .sidebar button{
+        min-width:130px;
+        text-align:center;
+    }
+
+    main{
+        padding:15px;
+    }
+
+    header{
+        padding:12px;
+    }
+
+    .logo{
+        font-size:18px;
+    }
+
+    .user-info{
+        display:none;
+    }
+
+    .install-btn{
+        display:block;
+    }
+
+    .hero{
+        padding:22px;
+    }
+
+    .hero h1{
+        font-size:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section id="loginPage">
+
+<div class="login-card">
+
+<div class="login-logo">📝</div>
+
+<h1 class="login-title">TestMaster</h1>
+
+<p class="login-subtitle">
+Online Test & Quiz System
+</p>
+
+<label>Username</label>
+
+<input
+id="loginUsername"
+type="text"
+placeholder="Enter username"
+autocomplete="username">
+
+<label>Password</label>
+
+<input
+id="loginPassword"
+type="password"
+placeholder="Enter password"
+autocomplete="current-password">
+
+<button
+class="login-button"
+onclick="login()">
+🔐 Login
+</button>
+
+<div
+id="loginError"
+class="login-error">
+Invalid username or password.
+</div>
+
+</div>
+
+</section>
+
+
+<div id="app">
+
+<header>
+
+<div class="logo">
+📝 TestMaster
+</div>
+
+<div class="header-right">
+
+<button
+id="installButton"
+class="install-btn"
+onclick="installApp()">
+📲 Install
+</button>
+
+<div
+id="userInfo"
+class="user-info">
+</div>
+
+<button
+class="logout"
+onclick="logout()">
+Logout
+</button>
+
+</div>
+
+</header>
+
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<button
+class="active"
+onclick="showPage('dashboard',this)">
+🏠 Dashboard
+</button>
+
+<button
+id="createMenu"
+onclick="showPage('create',this)">
+➕ Create Test
+</button>
+
+<button
+onclick="showPage('tests',this)">
+📝 Tests
+</button>
+
+<button
+id="studentsMenu"
+onclick="showPage('students',this)">
+👨‍🎓 Students
+</button>
+
+<button
+id="questionMenu"
+onclick="showPage('questionBank',this)">
+🗂️ Question Bank
+</button>
+
+<button
+onclick="showPage('leaderboard',this)">
+🏆 Leaderboard
+</button>
+
+<button
+onclick="showPage('performance',this)">
+📊 Performance
+</button>
+
+</aside>
+
+
+<main>
+
+<section
+id="dashboard"
+class="page active">
+
+<div class="hero">
+
+<h1 id="welcome">
+Welcome 👋
+</h1>
+
+<p>
+Online testing made simple.
+</p>
+
+</div>
+
+<div class="card install-card">
+
+<h2>📲 Install TestMaster</h2>
+
+<p>
+Install TestMaster on your device for an app-like experience.
+</p>
+
+<button
+id="dashboardInstallButton"
+class="primary"
+onclick="installApp()">
+📲 Install TestMaster
+</button>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>📝 Tests</h3>
+
+<div
+id="testCount"
+class="number">
+0
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>❓ Questions</h3>
+
+<div
+id="questionCount"
+class="number">
+0
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>🎯 Attempts</h3>
+
+<div
+id="attemptCount"
+class="number">
+0
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>⭐ My Average</h3>
+
+<div
+id="averageScore"
+class="number">
+0%
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Welcome to TestMaster</h2>
+
+<br>
+
+<p>
+👨‍🏫 Teachers can create tests and manage questions.
+</p>
+
+<br>
+
+<p>
+👨‍🎓 Students can attempt tests and see their results.
+</p>
+
+<br>
+
+<p>
+⏱️ Tests have time limits.
+</p>
+
+<br>
+
+<p>
+🏆 Scores are automatically calculated.
+</p>
+
+</div>
+
+</section>
+
+
+<section id="create" class="page">
+
+<div class="hero">
+
+<h1>➕ Create Test</h1>
+
+<p>Teacher control panel</p>
+
+</div>
+
+<div class="card">
+
+<h2>Create New Test</h2>
+
+<br>
+
+<label>Test Name</label>
+
+<input
+id="testName"
+placeholder="Class 9 Science Test">
+
+<label>Subject</label>
+
+<select id="testSubject">
+
+<option>Science</option>
+<option>Mathematics</option>
+<option>Social Science</option>
+<option>English</option>
+
+</select>
+
+<label>Time Limit in Minutes</label>
+
+<input
+id="testTime"
+type="number"
+value="10"
+min="1">
+
+<button
+class="primary"
+onclick="createTest()">
+Create Test
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>Add Question</h2>
+
+<br>
+
+<label>Select Test</label>
+
+<select id="questionTest"></select>
+
+<label>Question</label>
+
+<textarea
+id="questionText"
+rows="3"
+placeholder="Enter question"></textarea>
+
+<label>Option A</label>
+<input id="optionA">
+
+<label>Option B</label>
+<input id="optionB">
+
+<label>Option C</label>
+<input id="optionC">
+
+<label>Option D</label>
+<input id="optionD">
+
+<label>Correct Answer</label>
+
+<select id="correctAnswer">
+
+<option value="0">Option A</option>
+<option value="1">Option B</option>
+<option value="2">Option C</option>
+<option value="3">Option D</option>
+
+</select>
+
+<button
+class="primary"
+onclick="addQuestion()">
+Add Question
+</button>
+
+</div>
+
+</section>
+
+
+<section id="tests" class="page">
+
+<div class="hero">
+
+<h1>📝 Available Tests</h1>
+
+<p>Select a test to begin.</p>
+
+</div>
+
+<div id="testList"></div>
+
+</section>
+
+
+<section id="students" class="page">
+
+<div class="hero">
+
+<h1>👨‍🎓 Student Accounts</h1>
+
+<p>Create usernames and passwords for students.</p>
+
+</div>
+
+<div class="card">
+
+<h2>Create Student Account</h2>
+
+<br>
+
+<label>Student Name</label>
+
+<input
+id="newStudentName"
+placeholder="Student Name">
+
+<label>Username</label>
+
+<input
+id="newStudentUsername"
+placeholder="student03">
+
+<label>Password</label>
+
+<input
+id="newStudentPassword"
+type="password"
+placeholder="Password">
+
+<button
+class="primary"
+onclick="createStudent()">
+Create Student
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Student Accounts</h2>
+
+<br>
+
+<div id="studentList"></div>
+
+</div>
+
+</section>
+
+
+<section id="questionBank" class="page">
+
+<div class="hero">
+
+<h1>🗂️ Question Bank</h1>
+
+<p>All questions created by teachers.</p>
+
+</div>
+
+<div id="questionBankList"></div>
+
+</section>
+
+
+<section id="leaderboard" class="page">
+
+<div class="hero">
+
+<h1>🏆 Leaderboard</h1>
+
+<p>Top student performances.</p>
+
+</div>
+
+<div class="card">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Rank</th>
+<th>Student</th>
+<th>Test</th>
+<th>Score</th>
+</tr>
+
+</thead>
+
+<tbody id="leaderboardBody"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<section id="performance" class="page">
+
+<div class="hero">
+
+<h1>📊 Performance</h1>
+
+<p>Track test results.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Average Score</h3>
+
+<br>
+
+<div class="progress-bg">
+
+<div
+id="performanceBar"
+class="progress-bar">
+</div>
+
+</div>
+
+<br>
+
+<h2 id="performanceText">0%</h2>
+
+</div>
+
+<div id="resultHistory"></div>
+
+</section>
+
+
+<section id="attempt" class="page">
+
+<div class="hero">
+
+<h1 id="attemptTitle">Test</h1>
+
+<p id="attemptInfo"></p>
+
+</div>
+
+<div
+id="timerBox"
+class="timer">
+
+⏱️ Time Left:
+<span id="timer">00:00</span>
+
+</div>
+
+<div id="attemptQuestions"></div>
+
+<button
+class="primary"
+onclick="submitTest()">
+Submit Test
+</button>
+
+</section>
+
+
+<section id="result" class="page">
+
+<div class="hero">
+
+<h1>🎉 Test Completed</h1>
+
+<p>Your result has been calculated automatically.</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="resultScore">0 / 0</h2>
+
+<br>
+
+<h2 id="resultPercentage">0%</h2>
+
+<br>
+
+<p id="resultMessage"></p>
+
+<br>
+
+<button
+class="primary"
+onclick="showPage('tests')">
+Back to Tests
+</button>
+
+</div>
+
+</section>
+
+</main>
+</div>
+</div>
+
+
+<script>
+
+/* ================= PWA ================= */
+
+let deferredInstallPrompt = null;
+
+if("serviceWorker" in navigator){
+
+window.addEventListener("load",function(){
+
+navigator.serviceWorker
+.register("./service-worker.js")
+.then(function(){
+
+console.log("Service Worker registered.");
+
+})
+.catch(function(error){
+
+console.error(
+"Service Worker registration failed:",
+error
+);
+
+});
+
+});
+
+}
+
+window.addEventListener(
+"beforeinstallprompt",
+function(event){
+
+event.preventDefault();
+
+deferredInstallPrompt=event;
+
+document
+.getElementById("installButton")
+.style.display="block";
+
+document
+.getElementById("dashboardInstallButton")
+.style.display="inline-block";
+
+});
+
+window.addEventListener(
+"appinstalled",
+function(){
+
+deferredInstallPrompt=null;
+
+document
+.getElementById("installButton")
+.style.display="none";
+
+document
+.getElementById("dashboardInstallButton")
+.textContent=
+"✅ TestMaster Installed";
+
+});
+
+async function installApp(){
+
+if(!deferredInstallPrompt){
+
+if(
+window.matchMedia(
+"(display-mode: standalone)"
+).matches
+){
+
+alert("TestMaster is already installed.");
+
+}
+else{
+
+alert(
+"Your browser has not made the Install option available yet. " +
+"Make sure you are opening the HTTPS published website in Chrome or Edge."
+);
+
+}
+
+return;
+
+}
+
+deferredInstallPrompt.prompt();
+
+await deferredInstallPrompt.userChoice;
+
+deferredInstallPrompt=null;
+
+}
+
+
+/* ================= DATABASE ================= */
+
+const defaultUsers=[
+
+{
+id:1,
+name:"Teacher",
+username:"teacher01",
+password:"teacher123",
+role:"teacher"
+},
+
+{
+id:2,
+name:"Student One",
+username:"student01",
+password:"12345",
+role:"student"
+},
+
+{
+id:3,
+name:"Student Two",
+username:"student02",
+password:"12345",
+role:"student"
+}
+
+];
+
+let database=
+JSON.parse(
+localStorage.getItem(
+"testMasterDatabase"
+)
+);
+
+if(!database){
+
+database={
+users:defaultUsers,
+tests:[],
+questions:[],
+results:[]
+};
+
+saveDatabase();
+
+}
+
+function saveDatabase(){
+
+localStorage.setItem(
+"testMasterDatabase",
+JSON.stringify(database)
+);
+
+}
+
+
+/* ================= CURRENT USER ================= */
+
+let currentUser=
+JSON.parse(
+sessionStorage.getItem(
+"testMasterCurrentUser"
+)
+);
+
+let currentTest=null;
+let currentAnswers=[];
+let timerInterval=null;
+let timeLeft=0;
+
+
+/* ================= LOGIN ================= */
+
+function login(){
+
+let username=
+document
+.getElementById("loginUsername")
+.value
+.trim();
+
+let password=
+document
+.getElementById("loginPassword")
+.value;
+
+let user=
+database.users.find(
+u=>
+u.username===username &&
+u.password===password
+);
+
+if(!user){
+
+document
+.getElementById("loginError")
+.style.display="block";
+
+return;
+
+}
+
+currentUser=user;
+
+sessionStorage.setItem(
+"testMasterCurrentUser",
+JSON.stringify(user)
+);
+
+document
+.getElementById("loginError")
+.style.display="none";
+
+openApplication();
+
+}
+
+document
+.getElementById("loginPassword")
+.addEventListener(
+"keydown",
+function(event){
+
+if(event.key==="Enter"){
+login();
+}
+
+});
+
+
+/* ================= OPEN APP ================= */
+
+function openApplication(){
+
+document
+.getElementById("loginPage")
+.style.display="none";
+
+document
+.getElementById("app")
+.style.display="block";
+
+document
+.getElementById("userInfo")
+.textContent=
+currentUser.name+
+" • "+
+currentUser.role;
+
+document
+.getElementById("welcome")
+.textContent=
+currentUser.role==="teacher"
+?
+"Welcome Teacher 👨‍🏫"
+:
+"Welcome "+
+currentUser.name+
+" 👨‍🎓";
+
+document
+.getElementById("createMenu")
+.style.display=
+currentUser.role==="teacher"
+?
+"block"
+:
+"none";
+
+document
+.getElementById("studentsMenu")
+.style.display=
+currentUser.role==="teacher"
+?
+"block"
+:
+"none";
+
+document
+.getElementById("questionMenu")
+.style.display=
+currentUser.role==="teacher"
+?
+"block"
+:
+"none";
+
+updateDashboard();
+updateTestSelector();
+renderTests();
+
+}
+
+if(currentUser){
+openApplication();
+}
+
+
+/* ================= LOGOUT ================= */
+
+function logout(){
+
+clearInterval(timerInterval);
+
+sessionStorage.removeItem(
+"testMasterCurrentUser"
+);
+
+location.reload();
+
+}
+
+
+/* ================= NAVIGATION ================= */
+
+function showPage(id,button){
+
+if(
+currentUser.role!=="teacher" &&
+(
+id==="create" ||
+id==="students" ||
+id==="questionBank"
+)
+){
+
+alert(
+"Only the teacher can access this section."
+);
+
+return;
+
+}
+
+document
+.querySelectorAll(".page")
+.forEach(
+p=>p.classList.remove("active")
+);
+
+document
+.getElementById(id)
+.classList.add("active");
+
+document
+.querySelectorAll(".sidebar button")
+.forEach(
+b=>b.classList.remove("active")
+);
+
+if(button){
+button.classList.add("active");
+}
+
+if(id==="dashboard") updateDashboard();
+if(id==="tests") renderTests();
+if(id==="students") renderStudents();
+if(id==="questionBank") renderQuestionBank();
+if(id==="leaderboard") renderLeaderboard();
+if(id==="performance") renderPerformance();
+
+}
+
+
+/* ================= CREATE STUDENT ================= */
+
+function createStudent(){
+
+if(currentUser.role!=="teacher"){
+alert("Only the teacher can create student accounts.");
+return;
+}
+
+let name=
+document
+.getElementById("newStudentName")
+.value.trim();
+
+let username=
+document
+.getElementById("newStudentUsername")
+.value.trim();
+
+let password=
+document
+.getElementById("newStudentPassword")
+.value;
+
+if(!name || !username || !password){
+
+alert("Please fill every field.");
+return;
+
+}
+
+let exists=
+database.users.some(
+u=>
+u.username.toLowerCase()===
+username.toLowerCase()
+);
+
+if(exists){
+
+alert("Username already exists.");
+return;
+
+}
+
+database.users.push({
+
+id:Date.now(),
+name:name,
+username:username,
+password:password,
+role:"student"
+
+});
+
+saveDatabase();
+
+document.getElementById("newStudentName").value="";
+document.getElementById("newStudentUsername").value="";
+document.getElementById("newStudentPassword").value="";
+
+renderStudents();
+
+alert("Student account created successfully!");
+
+}
+
+
+/* ================= STUDENTS ================= */
+
+function renderStudents(){
+
+let container=
+document.getElementById("studentList");
+
+let students=
+database.users.filter(
+u=>u.role==="student"
+);
+
+container.innerHTML="";
+
+if(!students.length){
+
+container.innerHTML=
+'<div class="empty">No student accounts yet.</div>';
+
+return;
+
+}
+
+students.forEach(student=>{
+
+container.innerHTML+=`
+
+<div class="question-card">
+
+<h3>
+👨‍🎓 ${escapeHTML(student.name)}
+</h3>
+
+<br>
+
+<p>
+Username:
+<b>${escapeHTML(student.username)}</b>
+</p>
+
+<br>
+
+<p>
+Password:
+<b>••••••••</b>
+</p>
+
+<br>
+
+<button
+class="danger"
+onclick="deleteStudent(${student.id})">
+Delete
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function deleteStudent(id){
+
+if(!confirm("Delete this student account?")){
+return;
+}
+
+database.users=
+database.users.filter(
+u=>u.id!==id
+);
+
+database.results=
+database.results.filter(
+r=>r.studentId!==id
+);
+
+saveDatabase();
+
+renderStudents();
+
+}
+
+
+/* ================= CREATE TEST ================= */
+
+function createTest(){
+
+if(currentUser.role!=="teacher"){
+alert("Only the teacher can create tests.");
+return;
+}
+
+let name=
+document
+.getElementById("testName")
+.value.trim();
+
+let subject=
+document
+.getElementById("testSubject")
+.value;
+
+let time=
+Number(
+document
+.getElementById("testTime")
+.value
+);
+
+if(!name || !time || time<1){
+
+alert("Enter a valid test name and time.");
+return;
+
+}
+
+database.tests.push({
+
+id:Date.now(),
+name:name,
+subject:subject,
+time:time,
+createdBy:currentUser.username
+
+});
+
+saveDatabase();
+
+updateTestSelector();
+
+document.getElementById("testName").value="";
+
+alert("Test created successfully!");
+
+renderTests();
+
+}
+
+
+/* ================= TEST SELECTOR ================= */
+
+function updateTestSelector(){
+
+let select=
+document.getElementById("questionTest");
+
+if(!select)return;
+
+select.innerHTML="";
+
+if(database.tests.length===0){
+
+select.innerHTML=
+'<option value="">Create a test first</option>';
+
+return;
+
+}
+
+database.tests.forEach(test=>{
+
+select.innerHTML+=`
+
+<option value="${test.id}">
+${escapeHTML(test.name)}
+</option>
+
+`;
+
+});
+
+}
+
+
+/* ================= ADD QUESTION ================= */
+
+function addQuestion(){
+
+if(currentUser.role!=="teacher"){
+alert("Only the teacher can add questions.");
+return;
+}
+
+if(database.tests.length===0){
+
+alert("Create a test first.");
+return;
+
+}
+
+let testId=
+Number(
+document
+.getElementById("questionTest")
+.value
+);
+
+let question=
+document
+.getElementById("questionText")
+.value.trim();
+
+let options=[
+
+document.getElementById("optionA").value.trim(),
+document.getElementById("optionB").value.trim(),
+document.getElementById("optionC").value.trim(),
+document.getElementById("optionD").value.trim()
+
+];
+
+let correct=
+Number(
+document
+.getElementById("correctAnswer")
+.value
+);
+
+if(
+!question ||
+options.some(
+option=>!option
+)
+){
+
+alert("Fill every field.");
+return;
+
+}
+
+database.questions.push({
+
+id:Date.now(),
+testId:testId,
+question:question,
+options:options,
+correct:correct
+
+});
+
+saveDatabase();
+
+document.getElementById("questionText").value="";
+document.getElementById("optionA").value="";
+document.getElementById("optionB").value="";
+document.getElementById("optionC").value="";
+document.getElementById("optionD").value="";
+
+alert("Question added successfully!");
+
+updateDashboard();
+renderTests();
+
+}
+
+
+/* ================= TESTS ================= */
+
+function renderTests(){
+
+let container=
+document.getElementById("testList");
+
+container.innerHTML="";
+
+if(database.tests.length===0){
+
+container.innerHTML=`
+
+<div class="card">
+
+<h2>No tests available</h2>
+
+<p>Teacher needs to create a test first.</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+database.tests.forEach(test=>{
+
+let count=
+database.questions.filter(
+q=>q.testId===test.id
+).length;
+
+container.innerHTML+=`
+
+<div class="card">
+
+<h2>
+${escapeHTML(test.name)}
+</h2>
+
+<br>
+
+<span class="badge">
+${escapeHTML(test.subject)}
+</span>
+
+<br><br>
+
+<p>❓ ${count} Questions</p>
+
+<br>
+
+<p>⏱️ ${test.time} Minutes</p>
+
+<br>
+
+<button
+class="primary"
+onclick="startTest(${test.id})"
+${count===0?"disabled":""}>
+
+${count===0?"No Questions Yet":"Start Test"}
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+/* ================= START TEST ================= */
+
+function startTest(testId){
+
+currentTest=
+database.tests.find(
+t=>t.id===testId
+);
+
+if(!currentTest){
+
+alert("Test not found.");
+return;
+
+}
+
+let questions=
+database.questions.filter(
+q=>q.testId===testId
+);
+
+if(!questions.length){
+
+alert(
+"This test does not contain questions yet."
+);
+
+return;
+
+}
+
+currentAnswers=
+new Array(
+questions.length
+).fill(null);
+
+document
+.getElementById("attemptTitle")
+.textContent=
+currentTest.name;
+
+document
+.getElementById("attemptInfo")
+.textContent=
+currentTest.subject+
+" • "+
+questions.length+
+" Questions";
+
+renderAttemptQuestions(questions);
+
+showPage("attempt");
+
+startTimer(
+currentTest.time*60
+);
+
+}
+
+
+/* ================= QUESTIONS ================= */
+
+function renderAttemptQuestions(questions){
+
+let container=
+document.getElementById("attemptQuestions");
+
+container.innerHTML="";
+
+questions.forEach((q,index)=>{
+
+let html=`
+
+<div class="question-card">
+
+<h3>
+${index+1}.
+${escapeHTML(q.question)}
+</h3>
+
+<br>
+`;
+
+q.options.forEach((option,i)=>{
+
+html+=`
+
+<div
+class="option"
+onclick="selectAnswer(
+${index},
+${i},
+this
+)">
+
+${String.fromCharCode(65+i)}.
+${escapeHTML(option)}
+
+</div>
+
+`;
+
+});
+
+html+=`</div>`;
+
+container.innerHTML+=html;
+
+});
+
+}
+
+function selectAnswer(
+questionIndex,
+optionIndex,
+element
+){
+
+currentAnswers[questionIndex]=optionIndex;
+
+element
+.parentElement
+.querySelectorAll(".option")
+.forEach(
+o=>o.classList.remove("selected")
+);
+
+element.classList.add("selected");
+
+}
+
+
+/* ================= TIMER ================= */
+
+function startTimer(seconds){
+
+clearInterval(timerInterval);
+
+timeLeft=seconds;
+
+updateTimer();
+
+timerInterval=
+setInterval(()=>{
+
+timeLeft--;
+
+updateTimer();
+
+if(timeLeft<=0){
+
+clearInterval(timerInterval);
+
+alert(
+"Time is over. Your test will be submitted."
+);
+
+submitTest();
+
+}
+
+},1000);
+
+}
+
+function updateTimer(){
+
+let minutes=
+Math.floor(timeLeft/60);
+
+let seconds=
+timeLeft%60;
+
+document
+.getElementById("timer")
+.textContent=
+String(minutes).padStart(2,"0")+
+":"+
+String(seconds).padStart(2,"0");
+
+if(timeLeft<=30){
+
+document
+.getElementById("timerBox")
+.classList.add("warning-timer");
+
+}else{
+
+document
+.getElementById("timerBox")
+.classList.remove("warning-timer");
+
+}
+
+}
+
+
+/* ================= SUBMIT ================= */
+
+function submitTest(){
+
+if(!currentTest)return;
+
+clearInterval(timerInterval);
+
+let questions=
+database.questions.filter(
+q=>q.testId===currentTest.id
+);
+
+if(!questions.length){
+
+alert("This test has no questions.");
+return;
+
+}
+
+let score=0;
+
+questions.forEach((q,index)=>{
+
+if(
+currentAnswers[index]===q.correct
+){
+score++;
+}
+
+});
+
+let percentage=
+Math.round(
+(score/questions.length)*100
+);
+
+let result={
+
+id:Date.now(),
+studentId:currentUser.id,
+studentName:currentUser.name,
+username:currentUser.username,
+testId:currentTest.id,
+testName:currentTest.name,
+score:score,
+total:questions.length,
+percentage:percentage,
+date:new Date().toLocaleString("en-IN")
+
+};
+
+database.results.push(result);
+
+saveDatabase();
+
+document
+.getElementById("resultScore")
+.textContent=
+score+
+" / "+
+questions.length;
+
+document
+.getElementById("resultPercentage")
+.textContent=
+percentage+
+"%";
+
+let message;
+
+if(percentage>=90){
+
+message="🏆 Excellent! Outstanding performance!";
+
+}else if(percentage>=75){
+
+message="🌟 Great work! Keep improving!";
+
+}else if(percentage>=50){
+
+message="👍 Good effort. More practice will help.";
+
+}else{
+
+message="📚 Keep studying and try the test again.";
+
+}
+
+document
+.getElementById("resultMessage")
+.textContent=message;
+
+currentTest=null;
+currentAnswers=[];
+
+updateDashboard();
+
+showPage("result");
+
+}
+
+
+/* ================= QUESTION BANK ================= */
+
+function renderQuestionBank(){
+
+let container=
+document.getElementById("questionBankList");
+
+container.innerHTML="";
+
+if(database.questions.length===0){
+
+container.innerHTML=`
+
+<div class="card">
+
+<h2>No questions yet.</h2>
+
+</div>
+
+`;
+
+return;
+
+}
+
+database.questions.forEach((q,index)=>{
+
+let test=
+database.tests.find(
+t=>t.id===q.testId
+);
+
+container.innerHTML+=`
+
+<div class="question-card">
+
+<h3>
+${index+1}.
+${escapeHTML(q.question)}
+</h3>
+
+<br>
+
+<p>A. ${escapeHTML(q.options[0])}</p>
+<br>
+<p>B. ${escapeHTML(q.options[1])}</p>
+<br>
+<p>C. ${escapeHTML(q.options[2])}</p>
+<br>
+<p>D. ${escapeHTML(q.options[3])}</p>
+
+<br>
+
+<p>
+<strong>
+Correct:
+${String.fromCharCode(65+q.correct)}
+</strong>
+</p>
+
+<br>
+
+<p>
+Test:
+${test?escapeHTML(test.name):"Unknown"}
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+/* ================= LEADERBOARD ================= */
+
+function renderLeaderboard(){
+
+let body=
+document.getElementById("leaderboardBody");
+
+body.innerHTML="";
+
+let results=
+[...database.results]
+.sort(
+(a,b)=>b.percentage-a.percentage
+);
+
+results.forEach((result,index)=>{
+
+body.innerHTML+=`
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${escapeHTML(result.studentName)}</td>
+
+<td>${escapeHTML(result.testName)}</td>
+
+<td>
+<strong>${result.percentage}%</strong>
+</td>
+
+</tr>
+
+`;
+
+});
+
+if(!results.length){
+
+body.innerHTML=`
+
+<tr>
+
+<td colspan="4">
+No test attempts yet.
+</td>
+
+</tr>
+
+`;
+
+}
+
+}
+
+
+/* ================= PERFORMANCE ================= */
+
+function renderPerformance(){
+
+let results=
+database.results.filter(
+r=>
+currentUser.role==="teacher" ||
+r.studentId===currentUser.id
+);
+
+let average=0;
+
+if(results.length){
+
+average=
+Math.round(
+results.reduce(
+(sum,r)=>sum+r.percentage,
+0
+)/results.length
+);
+
+}
+
+document
+.getElementById("performanceBar")
+.style.width=
+average+"%";
+
+document
+.getElementById("performanceText")
+.textContent=
+average+"%";
+
+let container=
+document.getElementById("resultHistory");
+
+container.innerHTML="";
+
+if(!results.length){
+
+container.innerHTML=
+'<div class="card empty">No results yet.</div>';
+
+return;
+
+}
+
+results
+.slice()
+.reverse()
+.forEach(result=>{
+
+container.innerHTML+=`
+
+<div class="card">
+
+<h3>
+${escapeHTML(result.testName)}
+</h3>
+
+<br>
+
+<p>
+Student:
+${escapeHTML(result.studentName)}
+</p>
+
+<br>
+
+<p>
+Score:
+${result.score}/${result.total}
+</p>
+
+<br>
+
+<p>
+Percentage:
+<strong>
+${result.percentage}%
+</strong>
+</p>
+
+<br>
+
+<p>
+Date:
+${escapeHTML(result.date)}
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+/* ================= DASHBOARD ================= */
+
+function updateDashboard(){
+
+document
+.getElementById("testCount")
+.textContent=
+database.tests.length;
+
+document
+.getElementById("questionCount")
+.textContent=
+database.questions.length;
+
+let results;
+
+if(currentUser.role==="teacher"){
+
+results=database.results;
+
+}else{
+
+results=
+database.results.filter(
+r=>r.studentId===currentUser.id
+);
+
+}
+
+document
+.getElementById("attemptCount")
+.textContent=
+results.length;
+
+let average=0;
+
+if(results.length){
+
+average=
+Math.round(
+results.reduce(
+(sum,r)=>sum+r.percentage,
+0
+)/results.length
+);
+
+}
+
+document
+.getElementById("averageScore")
+.textContent=
+average+"%";
+
+}
+
+
+/* ================= SECURITY ================= */
+
+function escapeHTML(value){
+
+return String(value)
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+</script>
+
+</body>
+</html>
+{
+  "name": "TestMaster - Online Test System",
+  "short_name": "TestMaster",
+  "description": "Online Test and Quiz System",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#5b55e8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+const CACHE_NAME = "testmaster-v1";
+
+const FILES_TO_CACHE = [
+    "./",
+    "./index.html",
+    "./manifest.json"
+];
+
+self.addEventListener("install", event => {
+
+    event.waitUntil(
+
+        caches.open(CACHE_NAME)
+        .then(cache => {
+
+            return cache.addAll(FILES_TO_CACHE);
+
+        })
+
+    );
+
+    self.skipWaiting();
+
+});
+
+
+self.addEventListener("activate", event => {
+
+    event.waitUntil(
+
+        caches.keys()
+        .then(keys => {
+
+            return Promise.all(
+
+                keys
+                .filter(key => key !== CACHE_NAME)
+                .map(key => caches.delete(key))
+
+            );
+
+        })
+
+    );
+
+    self.clients.claim();
+
+});
+
+
+self.addEventListener("fetch", event => {
+
+    if(event.request.method !== "GET"){
+        return;
+    }
+
+    event.respondWith(
+
+        fetch(event.request)
+        .then(response => {
+
+            const copy = response.clone();
+
+            caches.open(CACHE_NAME)
+            .then(cache => {
+
+                cache.put(
+                    event.request,
+                    copy
+                );
+
+            });
+
+            return response;
+
+        })
+        .catch(() => {
+
+            return caches.match(
+                event.request
+            );
+
+        })
+
+    );
+
+});
